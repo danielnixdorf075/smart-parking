@@ -1,0 +1,16 @@
+services:
+  web:
+    build: ./web
+    ports:
+      - "8080:80"
+    networks: 
+      - parking-net
+  storage:
+    build: ./storage
+    ports:
+      - "8081:80"
+    networks:
+      - parking-net
+networks :
+   parking-net:
+      driver: bridge 
